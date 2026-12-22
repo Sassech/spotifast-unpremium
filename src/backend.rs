@@ -4354,9 +4354,10 @@ impl Worker {
         }
     }
 
-    /// Starts the engine only for Premium accounts. librespot 0.8 calls
-    /// `exit(1)` for Free accounts, which cannot be caught. If the plan is
-    /// unknown, preserve the previous behavior and start the engine.
+    /// Starts the engine only when the plan is known not to be Free. An
+    /// unknown plan still starts the engine: librespot now reports a Free
+    /// account as a connection error, which `friendly_connect_error` turns
+    /// into `PREMIUM_NEEDED` without the process exiting.
     fn on_account_checked(&mut self, premium: Option<bool>) {
         self.premium = premium;
         if premium == Some(false) {
@@ -9147,6 +9148,27 @@ mod authorization_tests {
             worker.engine_attempt,
         );
         assert!(worker.waiting_for_network);
+        assert_eq!(worker.engine_retries, 0);
+    }
+
+    /// A Free account is reported by the engine as a connection error
+    /// instead of the process exiting, and is not retried.
+    #[test]
+    fn free_account_is_reported_as_a_error_and_not_retried() {
+        let (runtime, mut worker, events) = worker("engine-free-account");
+        let _entered = runtime.enter();
+        verify(&mut worker, ApiSource::Shared, "alice");
+        worker.playback_grant = Some(Credentials::with_password("alice", "dummy-grant"));
+        let session = worker.album_type_lookup.session_generation;
+        let error = anyhow::Error::new(librespot_core::Error::permission_denied(
+            "librespot does not support \"free\" accounts. Spotify Premium is required.",
+        ));
+        let message = friendly_connect_error(&error);
+        assert_eq!(message, PREMIUM_NEEDED);
+
+        worker.connect_engine(Credentials::with_password("alice", "dummy-grant"));
+        worker.on_engine_connected(session, None, Some(message), worker.engine_attempt);
+        assert_eq!(failed(&events), [PREMIUM_NEEDED]);
         assert_eq!(worker.engine_retries, 0);
     }
 

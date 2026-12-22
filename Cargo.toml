@@ -428,12 +428,15 @@ hyper-proxy2 = { git = "https://github.com/crmne/hyper-proxy2", rev = "efca48113
 # prefetched for the next track only (#1846), local files indexed once
 # with only the start of each read (#1877), and a cached file kept when its
 # audio key is refused (#1878).
+# Sassech/librespot reject-unsupported-account: reports an unsupported account
+# from Session::connect instead of calling process::exit(1) in
+# check_catalogue, which killed Spotifast when /me no longer named the plan.
 # Every librespot crate comes from the fork so one copy exists. Drop each
 # patch once upstream merges it.
-librespot-audio = { git = "https://github.com/crmne/librespot", rev = "46053103d75932e3fa66250d794d4dd827e67c93" }
-librespot-connect = { git = "https://github.com/crmne/librespot", rev = "46053103d75932e3fa66250d794d4dd827e67c93" }
-librespot-core = { git = "https://github.com/crmne/librespot", rev = "46053103d75932e3fa66250d794d4dd827e67c93" }
-librespot-metadata = { git = "https://github.com/crmne/librespot", rev = "46053103d75932e3fa66250d794d4dd827e67c93" }
-librespot-oauth = { git = "https://github.com/crmne/librespot", rev = "46053103d75932e3fa66250d794d4dd827e67c93" }
-librespot-playback = { git = "https://github.com/crmne/librespot", rev = "46053103d75932e3fa66250d794d4dd827e67c93" }
-librespot-protocol = { git = "https://github.com/crmne/librespot", rev = "46053103d75932e3fa66250d794d4dd827e67c93" }
+librespot-audio = { git = "https://github.com/Sassech/librespot", rev = "0deb4be0f97d26e8e91aecb77dec81ed38b8ba5b" }
+librespot-connect = { git = "https://github.com/Sassech/librespot", rev = "0deb4be0f97d26e8e91aecb77dec81ed38b8ba5b" }
+librespot-core = { git = "https://github.com/Sassech/librespot", rev = "0deb4be0f97d26e8e91aecb77dec81ed38b8ba5b" }
+librespot-metadata = { git = "https://github.com/Sassech/librespot", rev = "0deb4be0f97d26e8e91aecb77dec81ed38b8ba5b" }
+librespot-oauth = { git = "https://github.com/Sassech/librespot", rev = "0deb4be0f97d26e8e91aecb77dec81ed38b8ba5b" }
+librespot-playback = { git = "https://github.com/Sassech/librespot", rev = "0deb4be0f97d26e8e91aecb77dec81ed38b8ba5b" }
+librespot-protocol = { git = "https://github.com/Sassech/librespot", rev = "0deb4be0f97d26e8e91aecb77dec81ed38b8ba5b" }
