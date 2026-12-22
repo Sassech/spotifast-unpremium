@@ -17,8 +17,10 @@ Linux, macOS, and Windows. It opens in well under a second and typically uses
 
 Your Spotify playlists stay on your account.
 
-**Playback needs Spotify Premium.** Free accounts can browse and search, but
-cannot play music through Spotifast on this computer or another device.
+**Spotify Premium is required.** Spotifast signs in with a Spotify app you
+register yourself, and Spotify only lets a Premium account register one, so a
+Free-only account cannot sign in. Playback also needs Premium on this computer
+and on another device.
 
 ![Spotifast Home with the playlist library, recommendations, queue, and player visible](/screenshot.png)
 
@@ -66,8 +68,9 @@ Spotify sometimes refuses it, which shows up as an
 
 Spotifast has a limited scope:
 
-- **Playing needs Spotify Premium**, both on this computer and when
-  controlling another device. Free accounts can browse and search.
+- **Spotify Premium is required.** Signing in needs a Spotify app registered
+  by a Premium account, and playback needs Premium on this computer and when
+  controlling another device.
 - Built-in playback setup asks for two Spotify approvals: one to access your library, another
   to play music on this computer. [How it connects](/how-it-connects/)
   explains why.

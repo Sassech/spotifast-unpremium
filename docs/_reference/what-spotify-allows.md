@@ -260,8 +260,11 @@ The Web API and librespot do not provide these features:
   rule these out.
 - **Playback speed and crossfade.** librespot supports neither. Spotifast
   would have to add them to its own audio path.
-- **Free-account playback.** Replacing Spotify audio with another source is
-  also out of scope. See the
+- **Free-account playback.** Spotify's web player plays on a Free account,
+  but decrypts the audio through Widevine, which Linux and macOS webviews do
+  not provide; Spotifast has no browser engine. librespot refuses Free
+  accounts, and replacing Spotify audio with another source is also out of
+  scope. See the
   [contribution guide](https://github.com/crmne/spotifast/blob/main/CONTRIBUTING.md).
 - **Private-session status and similar social features.** Spotify has no
   public API for them.

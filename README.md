@@ -28,8 +28,10 @@ framework behind a family of native desktop apps. It plays music through
 The interface includes complete
 [translations for all supported languages](docs/_reference/translating.md#languages-and-coverage).
 
-**Playback needs Spotify Premium.** Free accounts can browse and search, but
-cannot play music through Spotifast.
+**Spotify Premium is required.** Spotifast signs in with a Spotify app you
+register yourself, and Spotify only lets a Premium account register one, so a
+Free-only account cannot sign in. Playback also needs Premium on this computer
+and on another device.
 
 ![Spotifast Home with the playlist library, recommendations, queue, and player visible](docs/screenshot.png)
 
